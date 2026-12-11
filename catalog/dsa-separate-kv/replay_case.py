@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import math
+import statistics
 from pathlib import Path
 
 from complete_profile import replay_coverage
@@ -35,6 +37,11 @@ def main():
     assert (row["warmup"], row["repeats"], row["flush_bytes"]) == (3, 15, 1 << 30)
     samples = measurement["latency_samples_ms"]
     assert len(samples) == len(replay_coverage(dict(measurement, repeats=15))) == 15
+    median_ms = statistics.median(samples)
+    if "latency_median_ms" in measurement:
+        assert math.isclose(median_ms, measurement["latency_median_ms"], rel_tol=1e-10)
+    if row.get("provider") in ("tileops", "cann-sdpa", "cann-fia", "cann-fas"):
+        assert row["all_mask_row_zero"]
 
     sums = []
     for path in sorted((root / "evidence").rglob("*")):
@@ -45,9 +52,7 @@ def main():
     with (root / "guard.json").open("rb") as stream:
         sums.append(f"{hashlib.file_digest(stream, 'sha256').hexdigest()}  guard.json")
     (root / "SHA256SUMS").write_text("\n".join(sums) + "\n")
-    print(
-        f"{args.case_id}: replay PASS 15/15, {measurement['latency_ms'] * 1000:.3f} us"
-    )
+    print(f"{args.case_id}: replay PASS 15/15, median={median_ms * 1000:.3f} us")
 
 
 if __name__ == "__main__":
