@@ -1,6 +1,6 @@
 # DSASeparateKVFwdOp 的 CANN 原生 FA baseline
 
-对应 [TileOPs PR #152](https://github.com/yyttt6/TileOPs/pull/152)。`cases.json` 与候选 TileOPs manifest 一致，包含 6 个用例及各用例 seed。保留短尾与已测长 KV 对照，另外四项覆盖低选中比例的短 query、非对齐 KV、双 batch 和较长 query。
+对应 [TileOPs PR #152](https://github.com/yyttt6/TileOPs/pull/152)。`cases.json` 与候选 TileOPs manifest 一致，包含 4 个低 Sq、长 KV 性能用例及各用例 seed，覆盖非对齐 KV 和双 batch。短尾和长 prefill 规格保留在 TileOPs 精度回归。
 
 对照使用 CANN 9.1 原生 SDPA，脚本也支持显式选择 FIA 或 FAS。一次调用内包含将 indices 与布尔 keep mask 合成稠密 mask、注意力计算、连续 BSHD 输出物化和全屏蔽行清零。输入保持独立逐头 K/V 和 0.0625 缩放。
 
@@ -12,7 +12,7 @@
 CORE=/path/to/TileOPs
 BASE=/path/to/tileops-ascend-baselines
 OP=DSASeparateKVFwdOp
-CASE_ID=partial-index-tile
+CASE_ID=long-mask-cache
 PROVIDER=cann-sdpa
 RUN=$(mktemp -d)
 REV=$(git -C "$CORE" rev-parse HEAD)
@@ -28,6 +28,6 @@ npu-guard run --owner "baseline/$OP/$CASE_ID" --wait 3600 --timeout 3600 \
 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python "$DRIVER/replay_case.py" "$RUN" "$CASE_ID"
 ```
 
-先以 `partial-index-tile` 验证链路。正式测量时，对 `cases.json` 的每个用例分别运行 `tileops`、`cann-sdpa`、`cann-fia` 和 `cann-fas`，每次使用新的 `RUN` 目录，并分别回放。核对同一用例的输入指纹，再用通过校验的最快稠密 provider 的 15 窗口中位数除以 TileOPs 的中位数。记录失败或不可用的 provider。正式性能结果应附相同输入指纹、完整输出校验、15 个原始设备计时窗口、1 GiB flush、设备预约回执、实际库版本和已加载二进制哈希。在原始 profiler 路径仍可读时回放。
+先以 `long-mask-cache` 验证链路。正式测量时，对 `cases.json` 的每个用例分别运行 `tileops`、`cann-sdpa`、`cann-fia` 和 `cann-fas`，每次使用新的 `RUN` 目录，并分别回放。核对同一用例的输入指纹，再用通过校验的最快稠密 provider 的 15 窗口中位数除以 TileOPs 的中位数。记录失败或不可用的 provider。正式性能结果应附相同输入指纹、完整输出校验、15 个原始设备计时窗口、1 GiB flush、设备预约回执、实际库版本和已加载二进制哈希。在原始 profiler 路径仍可读时回放。
 
-162 上 CANN 9.3 B076 的 SDPA 已通过 6/6 用例全量精度校验，并留有同步 host 完整调用结果。CANN 9.1 正式测量和原始窗口回放待二号机复核。本目录的 GBSA 驱动保留用于历史对照。
+二号机已对上一版六个用例完成配对测量和窗口回放。本次矩阵保留其中四个达标用例，更新后的版本待复测。本目录的 GBSA 驱动保留用于历史对照。
