@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/yyttt6/TileOPs",
+  "pr_number": 152,
+  "branch": "ascend950-v0.1.0",
+  "merged_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+  "measured_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+  "kernel_path": "src/tileops/_kernels/ascend/attention/dsa_separate_kv.py",
+  "kernel_sha256": "820839632d1382e0e74e5e63a996a47af2c76305e9a34d7b0f7714f066823c6f"
+}

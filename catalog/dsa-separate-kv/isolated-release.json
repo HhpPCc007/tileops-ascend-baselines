@@ -1,0 +1,1420 @@
+{
+  "scope": "Independent PR #152 DSASeparateKVFwdOp CANN 9.1 native FlashAttention baselines",
+  "release_tag": "dsa152-cann91-20261216",
+  "toolchain_lock_sha256": "f40732e6bda586255550f638bc8c03ba1983eb9b00848b1c3de23d9d2337243f",
+  "runtime_packages": {
+    "torch": "2.13.0+cpu",
+    "torch-npu": "2.13.0.rc1",
+    "tilelang": "0.1.15"
+  },
+  "cann_release": "runtime/OPP 9.1.0; SDK 9.2.0",
+  "hardware": {
+    "model": "Ascend950DT_9582",
+    "cube": 32,
+    "vector": 64
+  },
+  "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+  "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+  "providers": [
+    "cann-sdpa",
+    "cann-fia",
+    "cann-fas"
+  ],
+  "row_count": 12,
+  "raw_windows": 180,
+  "pending_cases": [],
+  "rows": [
+    {
+      "library": "cann-sdpa",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-decode-kv64k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              2,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              65536,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              65536,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              2,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              2,
+              65536
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              2,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "926875662db1cc3eb907c8fc1a40b2d7d72fc18fcd90a557f00e97862f041414",
+      "all_mask_row_zero": true,
+      "measurement_id": "3620079838eca52e267f63bdba927f7cbff65abcc5cef2b82e4c424d3eb9d53b",
+      "latency_us": 1315.6463999999999,
+      "latency_median_us": 1314.03,
+      "samples": 15,
+      "latency_samples_us": [
+        1312.0,
+        1320.3609999999999,
+        1313.563,
+        1309.4889999999998,
+        1321.887,
+        1308.662,
+        1314.816,
+        1313.864,
+        1310.686,
+        1325.009,
+        1315.777,
+        1314.03,
+        1318.794,
+        1309.9460000000001,
+        1325.812
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "64c1b966207ef113df5a40e2eea7c9ead2ad8d73b037a3708d3c417168c85e4a",
+        "9d26721c142bb431e3e85aa2df077643b8fb44519fcc2e2fa1a5d3d33a8ef6af",
+        "8d50e04bdd379e7a5660cdcd9f5ac0900fd48de9fd6513f9ee6ba78ef981ae1c",
+        "059a4ed518f2454164c1670a8e34dc57433aec71b90042578621345573d2624c",
+        "70481ab2e41928541f45bce82ce1ce0d6fd2e88a33fefb1537eaba7cbe86bbe5",
+        "6cb7e8df97a3bb4f5cfd21d8deffbe07143cc03be74a46a1f77f2b0c73d97225",
+        "023643e9bdbc55de0d6c26a94b044182e532044e5874bfa89eff375d16eb7959",
+        "220efc02e1976d1fc4a2719e340f6278ea166b2f481745ff03acdd778cdcdf81",
+        "3b9ea394cec05c64bee18bbf7acd58cea15f8182575ca593ef04d95376ba557f",
+        "dc5a2f2ce8ac0c0c1e7717a4d7d1d74cd93a590a532a4b546d58c9d99464ff4e",
+        "3b8388ed46077ffc1748b3ae97c0e5c347759ced24a2d621c2506e0759262451",
+        "932f1f1dfb92a0c003e46e4d3e16350c153797cd5d0704ab0d4eb036e659da0c",
+        "2c92118bd2871aab0914255a33e03e9226030fb42c2f98a806c147acd1640597",
+        "a172ea203436e38439b39b8f4d0cecc47f258d51ff984ed6561feab8a2b9daf9",
+        "9bda73b7da638847a85269eb14bd20559d18303e6d4859e2f84fce4f9fcfc1d6"
+      ],
+      "guard_sha256": "60736d92f33a2617ce6610f667a0fb96fd6091c61abae248e1e301e5ddfe5d07",
+      "seed": 2380407619,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-decode-kv64k__cann-sdpa.tar.gz",
+      "portable_sha256": "734509e6cedf8b4aef8e3b94bf32e7837cee17b21ac2875878c9318a90b634f9"
+    },
+    {
+      "library": "cann-fia",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-decode-kv64k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              2,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              65536,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              65536,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              2,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              2,
+              65536
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              2,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "926875662db1cc3eb907c8fc1a40b2d7d72fc18fcd90a557f00e97862f041414",
+      "all_mask_row_zero": true,
+      "measurement_id": "c712faa24782f35d2c8227e0e4b9c9880a5ff85df41a4edfd3316b0f48f8b56c",
+      "latency_us": 1315.5519333333334,
+      "latency_median_us": 1314.11,
+      "samples": 15,
+      "latency_samples_us": [
+        1310.75,
+        1314.11,
+        1307.55,
+        1326.7549999999999,
+        1319.375,
+        1313.599,
+        1320.9850000000001,
+        1313.51,
+        1308.157,
+        1319.207,
+        1320.1799999999998,
+        1321.518,
+        1313.179,
+        1315.449,
+        1308.9550000000002
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "3873d7b9e97dad8ed27be118f99c7ea8fd23098378569765b600df7551c782bf",
+        "9e7f4889a614d96c26899e59af5e30d514a13e2c97e79c46722ff3a781fff979",
+        "35b631187e1a47d0ac7b592d4c88d9239b94fae6751abcd97d6e1c04836d950c",
+        "6f826e8a252799d67e7ce7c7b23b435b3273b7c4afef8f2ec9e69974d18456dd",
+        "5d18da4ed4fbd049170c1238dd318976c62732191a04e9144536dbb2d027c4dd",
+        "54f64886116b5c16cd49deab7c44c1a26f9e0409bbd8364ad96c2624788d196b",
+        "1f26945dc8a2e88a1431f61317d2dd3f5546145957adb8be3f6171d42e3d0a26",
+        "fbe0f795f0e32541f70aad4af19ac3777299672e158feffe9b63f64c67b9d86c",
+        "f29f6f0a9ded3f52094bad010c3e6abc32f308506649705925480ab641be3360",
+        "9063cdab345efa854d5bc55dab7fba85e8c2b48a810c498e4a765ca0bcc7f2df",
+        "03ba9b581bc44c2162a8db7194754795c9d9d06188cc52a0c029b8b158c8270d",
+        "546ac883dee8e64f517b7ac39c62840451c2be3db511c6592ab564419ba7103e",
+        "a4c2367807566160208fd1d0434276d5454ddf5d77888a02425b7e57f10ee51a",
+        "0169089cc49f90fdf4c74bf2b31254142a79eaf78dd648e7f315cf678ae492dd",
+        "44f3329e46b4d283234fb2cbcd8098207d9ad60e1d64c4b134a7708cc0c7a6a2"
+      ],
+      "guard_sha256": "6297fa6fb3da8f5a02cf1c17e4704a50b6e4f23b7646914a61b0a66bec0e9532",
+      "seed": 2380407619,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-decode-kv64k__cann-fia.tar.gz",
+      "portable_sha256": "c30c571459030b58dc420471a05cb0ae08c111e7be46b3009f7c54a5549361a5"
+    },
+    {
+      "library": "cann-fas",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-decode-kv64k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              2,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              65536,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              65536,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              2,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              2,
+              65536
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              2,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "926875662db1cc3eb907c8fc1a40b2d7d72fc18fcd90a557f00e97862f041414",
+      "all_mask_row_zero": true,
+      "measurement_id": "80edfd965fcad7785a28afca4f01229ba83377c7334ad7116ec43ab3122c1d38",
+      "latency_us": 1317.6416666666669,
+      "latency_median_us": 1319.288,
+      "samples": 15,
+      "latency_samples_us": [
+        1317.382,
+        1320.766,
+        1316.339,
+        1312.512,
+        1320.8809999999999,
+        1317.344,
+        1324.074,
+        1322.801,
+        1319.288,
+        1324.752,
+        1321.3680000000002,
+        1303.8829999999998,
+        1313.347,
+        1323.23,
+        1306.6580000000001
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "479f97b3b1ccbcb7a811a473a7abfbee072213a75cf5d48ab9e9ebe6357e7b7d",
+        "00a19e08c5f6bbb5462927394fb6b69da8bf021227e227f82fa50fd70a12619b",
+        "aa12e78a14e1d5290844769509a084bdddb1280824b09e07b474706745138acd",
+        "e29b8cf9ff7d7b450e0478021a6fced50a51b42f7fdec7d1386a6bc1c28899e9",
+        "55293fc96e0334ca61d729a2b8ddb95bad597c9989d9cc5129068215c5cfcb0f",
+        "e9c0470f991ea078a967706e0baec4fc8f0c4790fcf242e6a5ceff415439d284",
+        "6c7b2f638baf54b981189172317b073603fb49f9f3fde0bdb662752862a44292",
+        "836248b98583d92189cc598a02844f2409922bfcb66d5a66a2108ca6c6f1eb0f",
+        "049aaf46878a13461676c27b11cdaab0bd14d307b45fc35b9e9fa8151368c1e9",
+        "5ff18aa6695dbcb72d2de9c2ba155de43d00d5c7e0d9d16b801ada0d138d13d8",
+        "96de67c4f15d551fd934efb45ec321139ec369b9b478796365f835103e32da0f",
+        "ab898e0f72560995c3734ca5b3445622f910792812a91982aae9f50730732025",
+        "347dac21d1f0c69486811e30765d098162fee6898bb355f9b3b699b3ed49cc1d",
+        "0c53506bd49c47e7f73dc874839181d5b681fa08f5f5fac02e73be786671d657",
+        "dc8a147ebc812ee54ce71fb59c052ad01c3d704c8b3eb9576cf98ff33dd44fea"
+      ],
+      "guard_sha256": "627defdc974af309abe3f6bea0006dc428b62abcfd99e8f23625a7f6604c89ac",
+      "seed": 2380407619,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-decode-kv64k__cann-fas.tar.gz",
+      "portable_sha256": "32d254cce3d5a0bb2e314dab4384101c070c1de0725208eaffae480de1bff646"
+    },
+    {
+      "library": "cann-sdpa",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-unaligned-kv64k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              8,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              65537,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              65537,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              8,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              8,
+              65537
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              8,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "834dd623fa6c007769ed0f73e465ce93c5831548e820280252cc513f62a462b3",
+      "all_mask_row_zero": true,
+      "measurement_id": "0b2b639e2f6873a69903c07a6f245f5bd2b6fc0a5a05d5aff0af7e4bb8a93ea7",
+      "latency_us": 1362.8985333333335,
+      "latency_median_us": 1364.299,
+      "samples": 15,
+      "latency_samples_us": [
+        1364.929,
+        1378.134,
+        1358.911,
+        1350.2369999999999,
+        1371.056,
+        1360.459,
+        1364.299,
+        1359.555,
+        1367.495,
+        1347.404,
+        1359.066,
+        1368.892,
+        1362.853,
+        1364.849,
+        1365.3390000000002
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "465bf95033b5a53f51ed5c9ccb2fb30341b29aea4ed39d264f52be9eb56a18dd",
+        "49f8cfd29bdf5436d5086d359a254da328a032dc67ee3eee234f73d0b1e8779b",
+        "e5034719336607cdb1f8d6163d18edc56fc125f8c00c5e575bf42b46e74575e0",
+        "27dd0c6998aa8e11a0d387ae6b37749b0772f0d054326be04975101edaede1cb",
+        "be21bc418b9be1c541188caaa269fac52f85e9cb51fcd49617401b1488ca54df",
+        "1d771a4f652bd029352b0e99f545c3e5e78e71b0dd1aced40a1da6ea6fbc5c00",
+        "17f7dc34f5f2f36572912afb45e3ecf1b524dc6b447d4e3cb6dd44edf7ae6258",
+        "0e111424cf578faa146ca586594c5b62858221ba28c7f9d48e228af88f03548b",
+        "9cc1e2901e7b02437f69978bc52653a3fd5f52cee702addcc826ce39f95adbb1",
+        "8a6a8ea974669c9fdd227e9af0922af07cdc819e19ddf70799ca7304d408a9d3",
+        "9bd4013fcad6848915970016ce199a9765c192da5831cfbbe3a23d58f3bc8f6c",
+        "6e55fd51f80598587f391c93577d096ebbfa335e169942c747cc5e3ce092471c",
+        "74f183f12d19bbe5ff5ae2b1c4b9e4ecf405f6a66b442805352ceb5789338725",
+        "70d84842fbe811195c15f47d05035d97e57e2e59f831ea6c1cdfa3a71ef52e21",
+        "ceacc5eeb71f60acf81e1f174f4debc0a7869e78ec6a7db757d02a0a32fd2875"
+      ],
+      "guard_sha256": "54a5409573c30c0c63b6d8d7fa313a769c5c91566af0241ed577d7a397b0eec1",
+      "seed": 2979425001,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-unaligned-kv64k__cann-sdpa.tar.gz",
+      "portable_sha256": "54ada239d66becbc43e62c37f5a4b6e2dce7ca0dff0a6e6fa3c7882164020d0c"
+    },
+    {
+      "library": "cann-fia",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-unaligned-kv64k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              8,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              65537,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              65537,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              8,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              8,
+              65537
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              8,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "834dd623fa6c007769ed0f73e465ce93c5831548e820280252cc513f62a462b3",
+      "all_mask_row_zero": true,
+      "measurement_id": "3b1b7657f5edbfff017fb23261ae79b040f3843d173b73c5ea2ac2a1e2a2ea18",
+      "latency_us": 1354.9538,
+      "latency_median_us": 1352.566,
+      "samples": 15,
+      "latency_samples_us": [
+        1344.1270000000002,
+        1358.03,
+        1362.189,
+        1348.971,
+        1356.602,
+        1354.2160000000001,
+        1350.013,
+        1352.566,
+        1375.471,
+        1350.153,
+        1348.13,
+        1348.7340000000002,
+        1352.472,
+        1355.5729999999999,
+        1367.06
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "14c5d27ca92d955c82d70c65b5bdba77d41638eca5adcbd36bc819417b604eb5",
+        "8d25416aef741eb6f391fb45257cad89539c4c796f1c106a02008f9956ce3017",
+        "906cd276cb74b1a275b195b228b453bd1dba98b72833f5d224924f55d49a1c45",
+        "21f4fee91e0613c0852e7c48684cd4d712d1a299fd1ce372d480ce7261e8bc5d",
+        "c4823bca8ec6084724534a12b2de833e0793bad26e062fda73406e35acb08923",
+        "f5e1a952fe53919a3824edbbdbaeb22405528057cf09f852209075cefbc8252a",
+        "db7c2bcee792973159aaf129cd7805d5e14b85d0b28c5d1aaa7b113f123e663d",
+        "4a3d27d94b74fb9ab08252f6e07b7d9feefdd9c7854ce8fb0f02de2e6e03a132",
+        "91f33ebdeff99b0755559ee5100b1375fa337645b07e7ea3e00118c76ede38f0",
+        "d40c574354147a4510d91b6c20c6dc89f56adbfaf70c4a49d4ce361844701e48",
+        "48c7613ebffb88e79af60b26f6b01717c93489db0d4b972581656aacd5033071",
+        "7eaf8eefc1e23ea19d23cbadcb6aece12ea3b265469896e5f7caef8285f25550",
+        "7fba89376444fd0093554b299fbd9dd9296c4c119b646833ea459e4b4f97d273",
+        "6305c0c9b91287e8edb643e6725874adc962fa368f5f056ac15253bc8fdb4826",
+        "fc5c7210b52c4810dfa208db7f1bb2a9fbc78e64e210e11f157a91ef9f4ec5a6"
+      ],
+      "guard_sha256": "996f424ccba09366447e8c9d9c90cb0d8ccc179e70cc9ab3210507749bf3aafc",
+      "seed": 2979425001,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-unaligned-kv64k__cann-fia.tar.gz",
+      "portable_sha256": "a16df31bf35fa8a61da58583ac952c569ed20751b52bbf732ff9a5a359eb60a5"
+    },
+    {
+      "library": "cann-fas",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-unaligned-kv64k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              8,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              65537,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              65537,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              8,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              8,
+              65537
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              8,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "834dd623fa6c007769ed0f73e465ce93c5831548e820280252cc513f62a462b3",
+      "all_mask_row_zero": true,
+      "measurement_id": "6fcca9c52de2d11ac0fda08ad7f3fa40858c94cee33b278fb091b0b1da1af7d7",
+      "latency_us": 1360.1742,
+      "latency_median_us": 1358.411,
+      "samples": 15,
+      "latency_samples_us": [
+        1362.6799999999998,
+        1358.411,
+        1363.9099999999999,
+        1365.1599999999999,
+        1356.862,
+        1353.648,
+        1355.759,
+        1356.5819999999999,
+        1357.755,
+        1359.8220000000001,
+        1360.2479999999998,
+        1352.585,
+        1380.351,
+        1368.995,
+        1349.845
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "1083f537236284fff6222d9753e0ce4c8d9f6a7e32229c4d64cac98eb0ac89c5",
+        "c85a35a9c910fc47aac8a94e3674a947a28a132db13dfb0c4e3cf0aeb20c11b2",
+        "a1fd1424c6074626d75c7400bb592146fc8ef765c77f8f21abe72d573ed71113",
+        "943649580efd9f0b4eba896577456e938186bc9801090ff7116b4e6c85c8a216",
+        "3794e8ebf96be4852d42f92d624b8e35383e894a1a7ce59386fc57762c7baeb3",
+        "8d79ab392b97862a801eddc0db8bf58735eaaeca8849360d0748dd7132205344",
+        "637a2f2707640e3cd1dca189087ac9e8b415969f4ce211430c45ffc422c7e57c",
+        "2278f793a4a5134ef2ee1728969887244db10165889017becab7250cdb556dc8",
+        "4ec73ca7434e10043d01b4b3cf93fc27b6ee6f350ada090d74eb9857209848a2",
+        "0e9ba88000794c53e370d27bb790ecfaf3ea1722386422781f0ccb59ecea2437",
+        "4d94d5b2e4dbfba81bfbf764517173523bca394db57abf29aafcdb818a19383e",
+        "45f791a3c0d872b8f7d64da3659f6adc0380b426e21db1e2768ef6fe309cd61b",
+        "00599318272ad4ac94fbd0a821b7eaca282f2d4ffb940cb779e29fc0a9831b1a",
+        "a810d081bac0008e1ce362950208d93e24aaa352b1f534b83cbd06c3fa2210ee",
+        "d3b62194dad51e239c68a659e4fb75bf0612a5d9e04e84d503b32121da70ab7e"
+      ],
+      "guard_sha256": "b160b6113336f8394a7d519725ec6322f98e26ed2fecab6ccf461c34dcfefbfc",
+      "seed": 2979425001,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-unaligned-kv64k__cann-fas.tar.gz",
+      "portable_sha256": "6f8c9d3c18866e849a1e9d592b00b4c71412ee717d4d5d0890c6cb838a97c135"
+    },
+    {
+      "library": "cann-sdpa",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-batch-two-kv32k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              2,
+              64,
+              4,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              2,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              2,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              2,
+              4,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              2,
+              1,
+              4,
+              32769
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              2,
+              4,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "ba1efba991f40887776ac8f3c490e8744e211a3b44a6c4ce570a21b85b1e4f92",
+      "all_mask_row_zero": true,
+      "measurement_id": "598f87f2b9ae011ff22a85a2b269a8094c111bdfa9e4df47ebb290a40ef9040f",
+      "latency_us": 1350.5291333333334,
+      "latency_median_us": 1349.3329999999999,
+      "samples": 15,
+      "latency_samples_us": [
+        1358.97,
+        1350.6750000000002,
+        1357.697,
+        1347.189,
+        1355.184,
+        1349.836,
+        1346.644,
+        1342.492,
+        1346.672,
+        1349.3329999999999,
+        1360.0149999999999,
+        1346.712,
+        1348.227,
+        1350.245,
+        1348.046
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "9513f78426a785a768b1f6020e299c5e3bf0f05e4ab95d14ec3e2e9dd6f9f62e",
+        "98bf3c7eb7a7d2ccaba5726614d172ee9125ba61570e866474c4e6a54af2cc64",
+        "c7ba4133692a9024062daf528b310e4c442d467d001b31b1e1d136d7c84b0431",
+        "ca79cf6760c4cff755560beec3bc60131511bad576e2f8e0705c3d11bf76267f",
+        "8557cd08fec686b053624f0dae87e55d498f609d2faf4a90fd80e8ea68351a6b",
+        "7d641e03ccc3aec513765ff4d85301068863bf1999df4612c59a22b4f7f16464",
+        "7a2b4544cac1770685064a03609a8e193aa6adb8572bef5d6b0bef830c0a01b2",
+        "d6eca6045698c662272e8652bdd79b61d63f9be1a9eb2a3eb4168e7acb490132",
+        "f178e3f14163ce764c245380dbe9beba0acfe1d8db20c4b18c119a64892f62aa",
+        "f10df4c5c87f3f1b9769ea7dce79a10b9736d1cfe64651c9bb18321950759765",
+        "e7f9590256f78f18d5adbd5df4d630327645c3fe1e2cf9b5bfe753c64842262b",
+        "87a931c760c498e23a06a2a69d90ee0128ddd354fe1e275112bf7536b70b4abe",
+        "f2802ad24340d4d2cef6d829d009acd239202a69770f05ba5355cc71d6ce95d1",
+        "701f0fc9bb2c5f1eff13add540d69d32c3c3b5569c1d037eac0c4362928b371e",
+        "0fc34209944efa1da8f0b28b11b6501987ebe867d09f8e28985e7a4b15c047f0"
+      ],
+      "guard_sha256": "92ca2c8077a3a834255f104eff571c48e0e62bb7e7d88b4e0b77b6d0c20f1754",
+      "seed": 3040783070,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-batch-two-kv32k__cann-sdpa.tar.gz",
+      "portable_sha256": "59268460e4a0c297c52e512a9f7d72141e2a1aa64042e25e8f1f6e80ef708a16"
+    },
+    {
+      "library": "cann-fia",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-batch-two-kv32k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              2,
+              64,
+              4,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              2,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              2,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              2,
+              4,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              2,
+              1,
+              4,
+              32769
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              2,
+              4,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "ba1efba991f40887776ac8f3c490e8744e211a3b44a6c4ce570a21b85b1e4f92",
+      "all_mask_row_zero": true,
+      "measurement_id": "0325593c97ff3a9ef778ad7c56d3c004ba17938175d2bc03a9412fa4e7dfae96",
+      "latency_us": 1343.9592,
+      "latency_median_us": 1344.911,
+      "samples": 15,
+      "latency_samples_us": [
+        1345.064,
+        1347.847,
+        1340.884,
+        1363.0249999999999,
+        1336.406,
+        1348.659,
+        1346.175,
+        1335.9840000000002,
+        1350.073,
+        1339.603,
+        1341.869,
+        1350.1000000000001,
+        1332.8500000000001,
+        1344.911,
+        1335.938
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "800b0307def08c0129382dbac4ea7d5ef6df6c05bc19cabdd4ce7eec9a59a002",
+        "77100a73f7983b33b58f53473ea7eda66ca42f63465ac957134bdf7016e0dede",
+        "d1b8fb8b4e292272535cfd18e3782aed5e7512c2cee96feceaf86efe2017b80e",
+        "3cf5662b2664c9695d00a0599231b2f8870fdfc07ab159ac5a22d162e0fbf1a6",
+        "a45724e87b8014217a78aee8b5fcef77b1cb89c5a17d14758b28b6f9c01c50da",
+        "268a2186ca1d5fa8adda45c41cbc03c28fd61bfbcf04e367b91460fc52f6207e",
+        "1c90d68d197b81e42f886e8810c4c8b4e31b46f9a5f7fdd8c2e8c22171d3e8f6",
+        "5431ff93e51d0aefe021f98e1a1b9cf4dbb914cd096a2680dde644695feeab5b",
+        "fe07f9e50959714bf78796a852fa74966c92e63d1978931e6fcb9569240ba4ed",
+        "2f4207a60ffce5d0693bb8eefcfe9c0e61ba491a6184dabe78eb911d26d2d7e6",
+        "8202decf07422f877d1d0f1bc45dfe7c9a95ae807f2b0157faa69175fd2a5c73",
+        "245be6c7bf7c18207d04e529b4f9a55a500f5245a80552642c17b96eb8df486b",
+        "8b12e1623d52e113487a2a126db8f953c066981ccae700e608b77bedad8dc3a3",
+        "157d5b27706ad9cc0ed8900f9dace4dfa059cc69d58f819e36279fa27657e331",
+        "e42d0271d9f3bce99f02fc7bf6d02e07a6a28c5e248ad0c64addcff1902f588c"
+      ],
+      "guard_sha256": "aad24c108bd8aba819509465c4d6607083591c54e8b8ac946a381df604fba0f0",
+      "seed": 3040783070,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-batch-two-kv32k__cann-fia.tar.gz",
+      "portable_sha256": "70dee16fb48240bd79238f5fe2eb1d18977aabe8fe4b153a543843d1134caafa"
+    },
+    {
+      "library": "cann-fas",
+      "op": "DSASeparateKVFwdOp",
+      "case": "sparse-batch-two-kv32k",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              2,
+              64,
+              4,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              2,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              2,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              2,
+              4,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              2,
+              1,
+              4,
+              32769
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              2,
+              4,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "ba1efba991f40887776ac8f3c490e8744e211a3b44a6c4ce570a21b85b1e4f92",
+      "all_mask_row_zero": true,
+      "measurement_id": "134b39b21350b44e58167dcf85f212b1387c15c3860bb5d70342823ae32ecd60",
+      "latency_us": 1352.602666666667,
+      "latency_median_us": 1353.8539999999998,
+      "samples": 15,
+      "latency_samples_us": [
+        1355.375,
+        1352.542,
+        1354.487,
+        1357.762,
+        1355.556,
+        1341.846,
+        1355.492,
+        1341.823,
+        1350.6499999999999,
+        1355.2340000000002,
+        1351.588,
+        1353.8539999999998,
+        1352.685,
+        1361.089,
+        1349.057
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "8871e0ed44ed741d6dc3d07dfcc0749f3ee2d36a4e5e29fe27761fd495df028a",
+        "5ab4d4233fa90c6c2525767425b41f1a5bd23e4a4a440fd008ef034583ade615",
+        "54926ce8efe74a0c6c2f279b22d6bfba0d304f88342b3473ee9752cfe409264f",
+        "8f55b7c30ff23659eb7415076eaffee918e663481f11a7be9690297bf5bc67a4",
+        "2a4978dc066d0b331d6ede279a88c1fd84a93c5386f764f0360f9b7d239d2038",
+        "e2065bb3e25bbe8a04872dcb88b10cb9e45f68b73910e81d0809bf02fe969f98",
+        "ab6f62f44a7f62fd8a8233abdc3ef5831599ab1d871a2bb0fdb48f300b00130c",
+        "566ad4b701a89959e34f125a5a1ffb7cc1bc3b5b3a48d0d0daa2cf233810baac",
+        "f4d5db6f4048a094006822042030a43c701b05acd523830796e289c891929f82",
+        "29ab5a4a56be6ff8163d8fd260ce3c573a270d6254b27f4d6dcbce2aed1c5f3c",
+        "e95c1c5cd497788e4d1f7cead59bcf4171bcfa62dac2440e470076e477371f78",
+        "f3a2dd37882a42eacf7d121c7c3a5e98f9526d4dccb6ca582ae4bbd266db00b9",
+        "913d381fc1755ee7a91fd5c18a2027b374ddc3943020ab1102ec844583b43afc",
+        "2d383fb1cfffb96a9be5acf9152a0b1b60c4b45c8e7c27fc6fa6a13707833b7c",
+        "96236cc9c7084452b7e1d927f750240e2bf82d4e4e31b595f6bac456bd67fce8"
+      ],
+      "guard_sha256": "39558f8b7a67ac43e4ff2f2a656db05d51e9e2dfd1b0f79fc77810811f9f55a4",
+      "seed": 3040783070,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "sparse-batch-two-kv32k__cann-fas.tar.gz",
+      "portable_sha256": "c67ec15e129545ffd715c9c6dacb7cf8007a2bec7614f7551f0e9d70b14f9b62"
+    },
+    {
+      "library": "cann-sdpa",
+      "op": "DSASeparateKVFwdOp",
+      "case": "long-mask-cache",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              4,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              4,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              4,
+              32769
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              4,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "c0ee210b2f90b7a77712cf1f0eb136f7e19d32c3964dc9f557c0f78f68973101",
+      "all_mask_row_zero": true,
+      "measurement_id": "5d56e2730b7f509d5382be1e4a2251986ac42e62c4004f0ffecd52e6e2823277",
+      "latency_us": 696.2009999999999,
+      "latency_median_us": 696.032,
+      "samples": 15,
+      "latency_samples_us": [
+        702.321,
+        692.1610000000001,
+        692.063,
+        691.7919999999999,
+        695.029,
+        699.766,
+        693.316,
+        697.035,
+        701.132,
+        699.034,
+        694.826,
+        700.321,
+        696.032,
+        697.462,
+        690.725
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "d1c6635de9473ac06c77ed3c9f9a8318ef6c7d2f91253f19283f650032e30399",
+        "1be8c032fbdf6e9ff0916531b6f2b2ba5294411c6a2ef8a0f1dca5b31f7f7518",
+        "ee0a595bcbea1f86e41ec902dbf7ce730eb288e36086e1d27dc5a059326f769e",
+        "3dbc825be691fe1787da12d6cdfa0f27809132487d65b4f0a3248b8906342c36",
+        "a52101f10bd6cf7194c9d1aefb6e62f26eff179ec9bd7fe5aa60ab0fbf09ca09",
+        "e69e07e653e93fd00de3014502dfd482ccd98ea2eacb453feb3df28c058b2803",
+        "9beb8ac58149bb72b132405d0c8c9c8cd20a99e819eb0f09ded22668a1ef60f3",
+        "6ea8f037c7e2cfd58b43c48247ceb2eeb43584ff2dcfc019295f776026caef32",
+        "dea45a4e5bf0a185377d128e2492e8dd91631cd89fee5b9343a344d98b62ce42",
+        "e1fe21ef5abea74f6fd6cd1f546a407a09da8e96e4477a4c106e45746a2f97e5",
+        "bfefb4f71ccc2b3c88def48b31a86ee6771015d7d1491aae693c93cc55273c56",
+        "3f651aed4366a150ca3df5ee96f476865017c49fc141cc3c276ce5ae7ba45de9",
+        "432a2ef6bfd86dd3e924ff2bc57a42e5984b9cc29c7fa324624e241a55975cef",
+        "607ae8a0463eb87e1d34f40d97410d9226786f91e38c3217151498ea44d38eeb",
+        "587e2bcc82e1180b4d134b28c266578b9333cc1c6bac9bd6106b9a6366e85a9a"
+      ],
+      "guard_sha256": "a60d264d041bf2e712ba6e9130575c2ac4cf33175745fd97fd629ce10deb4923",
+      "seed": 751034425,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "long-mask-cache__cann-sdpa.tar.gz",
+      "portable_sha256": "c3017ed5730d5ba0fd738310007f1d7dd36b6ae58c110034735e063ffdb6e3c5"
+    },
+    {
+      "library": "cann-fia",
+      "op": "DSASeparateKVFwdOp",
+      "case": "long-mask-cache",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              4,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              4,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              4,
+              32769
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              4,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "c0ee210b2f90b7a77712cf1f0eb136f7e19d32c3964dc9f557c0f78f68973101",
+      "all_mask_row_zero": true,
+      "measurement_id": "94f23dbaf18bae9f77ca486854eb43c6cc82edb6732326ecfaf9cd5459a144f6",
+      "latency_us": 693.4610666666666,
+      "latency_median_us": 692.7489999999999,
+      "samples": 15,
+      "latency_samples_us": [
+        695.639,
+        697.902,
+        689.432,
+        697.4599999999999,
+        689.9300000000001,
+        697.077,
+        691.422,
+        690.773,
+        684.695,
+        698.726,
+        691.11,
+        692.7489999999999,
+        689.5210000000001,
+        702.724,
+        692.7560000000001
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "bc7bdc49d973c02fa234d44f8789d34bdbef734807a2af22fe279a17f291eea7",
+        "5e91e0ade310368c7c20fb8def802d17b0d8905efae2c4a587924c28bdac7015",
+        "0155c5709c659f3e113f4bfadbbec59fe47d5a4096a9623d01728faec916be42",
+        "373e376f3e86b802c2401a6bcd723fbcfbda97478a547bfccfcd725450ef3cee",
+        "b3c1ec925cb3a0e8bd5c6cae5d31cc8099d57025e3cdf28c000990ccbe097c14",
+        "9ec39d395660bf94289c5501916932e82ddd3eb31750fc8968307da37fd1693d",
+        "a7ce02b9abafb75e5891f5295319eb7f7b6a6ce52d22642a676a3666ccca3832",
+        "e01d4cdb893e279b4eeb15b8353dd2a514a3b0fcf132b6425385d1f4e5e67ec9",
+        "32d4cbcaf3d27311858d4cd09818ca6b79db8afea66e16ee344b4fe9a37b7fb6",
+        "fb3142a49d51f1b74370aaffd272491ee0c24ba227a3fac562ba6b4e71c01f39",
+        "a5dd19b65ec637805c66f024d8bc8e2e26fd414e8907f3c87521672f1270fa92",
+        "824f77cf25a2c7697862c985e6fcfb4c99f98a1d1d67259dac67755151fd50c3",
+        "d7d66dbebf0e9f1bfb1f1fd86fb6c84b004c59a73b696bd03893a4409556e0f1",
+        "9f0b87bbfba2902ed53627a0aed7bd2d41335fffc818d98b2a13ad475ee7552b",
+        "141f90b8f6e893c310f02fba461187266f8dbda6eaebcfcca9db17adf7846e03"
+      ],
+      "guard_sha256": "9f56b81a8c636a725d4699093fef180a059b7668bae43523076cbbb1303a702f",
+      "seed": 751034425,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "long-mask-cache__cann-fia.tar.gz",
+      "portable_sha256": "a2c03105a71eecc0f55a45e8ca6316df0193a7c5c24c73b973fb4a644fe04ebe"
+    },
+    {
+      "library": "cann-fas",
+      "op": "DSASeparateKVFwdOp",
+      "case": "long-mask-cache",
+      "workload": {
+        "params": {
+          "q": [
+            [
+              1,
+              64,
+              4,
+              256
+            ],
+            "bfloat16"
+          ],
+          "k": [
+            [
+              1,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "v": [
+            [
+              1,
+              64,
+              32769,
+              256
+            ],
+            "bfloat16"
+          ],
+          "indices": [
+            [
+              1,
+              4,
+              2048
+            ],
+            "int32"
+          ],
+          "attention_mask": [
+            [
+              1,
+              1,
+              4,
+              32769
+            ],
+            "bool"
+          ],
+          "o": [
+            [
+              1,
+              4,
+              64,
+              256
+            ],
+            "bfloat16"
+          ]
+        }
+      },
+      "source_commit": "05622cc08c0e29878fa693906749b7810db47d11",
+      "source_tree": "b57af3f02a58ccdb9f75e2f4bee50b2dc7f35b84",
+      "inputs_sha256": "c0ee210b2f90b7a77712cf1f0eb136f7e19d32c3964dc9f557c0f78f68973101",
+      "all_mask_row_zero": true,
+      "measurement_id": "943ec043251212bce2e7055375de75e20ff0711574995e873a2e645c85fb5d26",
+      "latency_us": 694.5262666666667,
+      "latency_median_us": 693.152,
+      "samples": 15,
+      "latency_samples_us": [
+        693.952,
+        697.6750000000001,
+        695.26,
+        693.152,
+        701.5,
+        691.8330000000001,
+        689.956,
+        692.7370000000001,
+        692.116,
+        700.553,
+        692.468,
+        698.4169999999999,
+        691.975,
+        698.193,
+        688.107
+      ],
+      "protocol": "ascend950-isolated-ffts-v3",
+      "parser_revision": "v3-distinct-ffts-plus-missing-named-aicpu-v1",
+      "profile_sha256": [
+        "f92f979c8ec37b532e95e576127817eb266922ef6bf267eb1b6db74acf45df00",
+        "f6187e25b3881ab99d7ae2164267e4f62394a961e8de482ea2e00ec07224f515",
+        "6d8df984aeaae1b0c4107b26715b5b0ff8992adbba68e392a6b6fbda6f1a288f",
+        "dc0b2a7ca8fc552c19a4621850e4b5b33ae4cdb16bbd5f3fa304c4ee8bc2d782",
+        "26d27f5cb5db7f2eb92733a66e799ddbb078dd9d9369c452a5072621f29f0dde",
+        "5dde71aff8611de25d022c3ef80987dc85f7bbb350c4f35fa3dc0296f545de40",
+        "d9032fb4cb662e08645709590ddb95d9e09990a237adca55b4af0e03595cacdb",
+        "fed5ee33895eb0ad6fce507f08e77f109f8c11d2bc49ee13c9b422c9ebd69f6b",
+        "1f0477fdc5329c1d09feeb3c149a6cc38b43ab8fa6114e67165f34fe8ac21895",
+        "b775df5ab05f1cae3a3b5544f0d1bee946edb0387ac643834ac8f83712cd6114",
+        "60eb7f2270d50edeae5ee168811c3c2ac9acd6b268224fb5a81f78971b429e0c",
+        "d66521b2e23f9dc90da06c5841c3ab111e75a1168416200a00d20d643b579694",
+        "9347026f467f943a829eb9a7621cd25c8c2a33205311ffe8d9d041eb60f13c76",
+        "b33daf9f80089c4a0e6f2e68c02b7faaa306caced4e26187163412580fff43ac",
+        "dbaf85c128d384e5d46fa7eb740e3a4db6c73bbec4d5448e7267468e54720d4b"
+      ],
+      "guard_sha256": "8981c5313ce3f8b999e4ba1b97a8de87f8d469268e6e11a5b0cd9679cb3f6273",
+      "seed": 751034425,
+      "verification": {
+        "checked_outputs": 1,
+        "total_outputs": 1,
+        "max_abs_err": 0.0009765625,
+        "unchecked_reason": null
+      },
+      "portable_asset": "long-mask-cache__cann-fas.tar.gz",
+      "portable_sha256": "05e7e3041acfceb76ab74b666d44cbbfd71f53313c923895e7cbf2dc015b551f"
+    }
+  ]
+}

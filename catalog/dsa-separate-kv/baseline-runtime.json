@@ -1,0 +1,29 @@
+{
+  "packages": {
+    "torch": "2.13.0+cpu",
+    "torch-npu": "2.13.0.rc1",
+    "tilelang": "0.1.15"
+  },
+  "python": "3.12.15",
+  "lock_packages": {
+    "torch": "2.13.0+cpu",
+    "torch-npu": "2.13.0rc1",
+    "tilelang": "0.1.15"
+  },
+  "hardware": {
+    "model": "Ascend950DT_9582",
+    "cube": 32,
+    "vector": 64
+  },
+  "cann_release": "runtime/OPP 9.1.0; SDK 9.2.0",
+  "cann_version_files": {
+    "/opt/tileops-ci/server2-20261030/toolchain-candidate/sdk-9.2.0/share/info/runtime/version.info": "Version=9.2.0\nversion_dir=cann\ntimestamp=20261015_201912253",
+    "/usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_ops_install.info": "package_name=Ascend-cann-950-ops\nversion=9.1.0\ninnerversion=V100R001C11SPC001B243\ncompatible_version=[V100R001C15],[V100R001C21],[V100R001C23],[V100R001C10]\narch=aarch64\nos=linux\npath=/usr/local/Ascend/cann-9.1.0",
+    "/usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info": "package_name=Ascend-cann-toolkit\nversion=9.1.0\ninnerversion=V100R001C11SPC001B243\ncompatible_version=[V100R001C15],[V100R001C21],[V100R001C23],[V100R001C10]\narch=aarch64\nos=linux\npath=/usr/local/Ascend/cann-9.1.0",
+    "/usr/local/Ascend/cann-9.1.0/arm64-linux/ascend_ops_install.info": "package_name=Ascend-cann-950-ops\nversion=9.1.0\ninnerversion=V100R001C11SPC001B243\ncompatible_version=[V100R001C15],[V100R001C21],[V100R001C23],[V100R001C10]\narch=aarch64\nos=linux\npath=/usr/local/Ascend/cann-9.1.0",
+    "/usr/local/Ascend/cann-9.1.0/arm64-linux/ascend_toolkit_install.info": "package_name=Ascend-cann-toolkit\nversion=9.1.0\ninnerversion=V100R001C11SPC001B243\ncompatible_version=[V100R001C15],[V100R001C21],[V100R001C23],[V100R001C10]\narch=aarch64\nos=linux\npath=/usr/local/Ascend/cann-9.1.0",
+    "/usr/local/Ascend/cann-9.1.0/share/info/ops_transformer/version.info": "Version=9.1.0\nversion_dir=cann\nrequired_package_runtime_version=\">=8.5\"\nrequired_package_opbase_version=\">=8.5\"\nrequired_package_hcomm_version=\">=8.5\"\nrequired_package_ge-executor_version=\">=8.5\"\nrequired_package_metadef_version=\">=8.5\"\nrequired_package_ge-compiler_version=\">=8.5\"\nrequired_package_bisheng-compiler_version=\">=8.5\"\nrequired_package_asc-tools_version=\">=8.5\"\nrequired_package_bisheng-compiler_version=\">=8.5\"\nrequired_package_ops-nn_version=\">=8.5\"\nrequired_package_hccl_version=\">=8.5\"\ntimestamp=20260730_231653901",
+    "/usr/local/Ascend/cann-9.1.0/share/info/runtime/version.info": "Version=9.1.0\nversion_dir=cann\ntimestamp=20260730_231653901"
+  },
+  "toolchain_lock_sha256": "f40732e6bda586255550f638bc8c03ba1983eb9b00848b1c3de23d9d2337243f"
+}
